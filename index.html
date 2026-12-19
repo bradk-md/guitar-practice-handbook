@@ -248,9 +248,9 @@ E|--0-2---------------------------------------------------------------|</pre>
                 </div>
             </div>
 
-            <div class="practice-loop mb-8" data-bpm="90" data-min="60" data-max="210" data-beat="1" data-unit="strums/min"
+            <div class="practice-loop mb-8" data-bpm="49" data-min="20" data-max="60" data-beat="3" data-click="all"
                  data-chords="A|A|Bm|Bm|D|D|A|A" data-strum="Down!,Down,Down,Down!,Down,Down"
-                 data-note="One click per strum, louder on beats 1 and 4. The slider counts strums per minute: 147 strums/min matches the record's 49 BPM, and the slowest setting, 60, equals 20 BPM. Each chord gets two boxes, which is two measures."></div>
+                 data-note="One click on every count, louder on 1 and 4. Starts at the record tempo (49 BPM). Slide down as low as 20 to practice slower. Each chord gets two boxes, which is two measures."></div>
 
             <div class="mb-8">
                 <h3 class="font-bold text-lg text-slate-800 mb-4">Strum-by-Strum Breakdown</h3>
@@ -403,9 +403,9 @@ E|-----------------|-----------------|-3-------3-------|-----------------|
                 <p class="text-xs text-slate-500 mt-3"><strong>Shortcut:</strong> every note sits inside the chord shapes. The A string 3rd fret is your C ring finger, the low E 3rd fret and A string 2nd fret are your G middle and index fingers, and the open A is the root of Am. Hold each chord shape while you pick, and you're ready to strum.</p>
             </div>
 
-            <div class="practice-loop mb-8" data-bpm="50" data-min="40" data-max="100"
+            <div class="practice-loop mb-8" data-bpm="60" data-min="40" data-max="100"
                  data-chords="C|G|Am|Am" data-strum="Down,&amp;,Skip,&amp;,Down,&amp;,Down,Up"
-                 data-note="Start around 50 and work up toward the record (~60). The highlighted chord is the one to play now. Change chords on the final Up strum."></div>
+                 data-note="Starts at the record tempo (~60 BPM). Slide down to practice slower. The highlighted chord is the one to play now. Change chords on the final Up strum."></div>
 
             <div class="mb-8">
                 <h3 class="font-bold text-lg text-slate-800 mb-4">Strum-by-Strum Breakdown</h3>
@@ -538,9 +538,9 @@ E|-----------------|-----------------|-3-------3-------|-----------------|
                 <p class="text-xs text-slate-500 mt-2">Say it as: <span class="font-mono font-bold text-slate-700">"ONE - TWO-and, THREE - FOUR-and"</span>. On the Cmaj7 bar, keep the same strum and let it ring.</p>
             </div>
 
-            <div class="practice-loop mb-8" data-bpm="60" data-min="50" data-max="90"
+            <div class="practice-loop mb-8" data-bpm="74" data-min="40" data-max="90"
                  data-chords="Em G|D C|G D|Cmaj7" data-strum="Down,&amp;,Down,Up,Down,&amp;,Down,Up"
-                 data-note="Start around 60 and work up toward the record (74). The highlighted chord is the one to play now. Use the Up strum on '&amp;' to move to the next chord."></div>
+                 data-note="Starts at the record tempo (74 BPM). Slide down to practice slower. The highlighted chord is the one to play now. Use the Up strum on '&amp;' to move to the next chord."></div>
 
             <div class="mb-8">
                 <h3 class="font-bold text-lg text-slate-800 mb-4">Strum-by-Strum Breakdown</h3>
@@ -1429,10 +1429,12 @@ E|-3---------------3-------3------|-3---------------3---3----------|
         }
 
         // ===== Shared Practice Loop (chord + strum trainer) =====
+        // Convention: data-bpm = the song's record tempo (matches the header badge).
         // Add one to any song with:
         //   <div class="practice-loop" data-bpm="60" data-min="40" data-max="100"
         //        data-chords="Em G|D C|G D|Cmaj7" data-strum="Down,&,Skip,&,Down,&,Down,Up" data-note="..."></div>
-        // Optional: data-beat = steps per click (default 2 = 4/4 eighths; 1 = click every strum, tempo in strums/min).
+        // Optional: data-beat = steps per beat (default 2 = 4/4 eighths; 3 = 6/8, tempo counts beats 1 and 4).
+        //           data-click="all" = click on every step instead of every beat.
         // data-unit = label for the tempo readout (default "BPM").
         // End a strum token with "!" to mark an accent (louder click, ">" label).
         // Bars are separated by "|". A bar with two chords splits at beat 3.
@@ -1511,7 +1513,7 @@ E|-3---------------3-------3------|-3---------------3---3----------|
             box.plTimer = setInterval(function () {
                 while (next < plCtx.currentTime + 0.1) {
                     var s = step % n;
-                    if (s % box.plBeat === 0) plClick(next, s === 0 ? 2 : (box.plAccent[s] ? 1 : 0));
+                    if (box.dataset.click === 'all' || s % box.plBeat === 0) plClick(next, s === 0 ? 2 : (box.plAccent[s] ? 1 : 0));
                     queue.push({ step: step, time: next });
                     next += 60 / box.plBpm / box.plBeat; // one step (eighth note)
                     step++;
